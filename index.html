@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ID Card Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="page-header">
+  <h1>ID Card Generator</h1>
+  <p>Fill in the details and preview both sides of your ID card.</p>
+</header>
+<main class="app">
+<section class="form-panel">
+  <h2>Enter Information</h2>
+  <form id="idForm">
+    <div class="form-grid">
+      <label>Full Name<input id="fullName" type="text" placeholder="Alex Johnson" required></label>
+      <label>ID Number<input id="idNumber" type="text" placeholder="STU-2026-001" required></label>
+      <label>Course / Designation<input id="course" type="text" placeholder="B.Tech CSE"></label>
+      <label>Department<input id="department" type="text" placeholder="Computer Science"></label>
+      <label>Date of Birth<input id="dob" type="date"></label>
+      <label>Blood Group<input id="bloodGroup" type="text" placeholder="O+"></label>
+      <label>Phone Number<input id="phone" type="tel" placeholder="9876543210"></label>
+      <label>Email<input id="email" type="email" placeholder="alex@email.com"></label>
+      <label>Valid Until<input id="validUntil" type="date"></label>
+      <label>Institution / Company<input id="institution" type="text" placeholder="ABC Institute"></label>
+      <label class="full-width">Address<textarea id="address" rows="2" placeholder="Enter address"></textarea></label>
+      <label>Upload Photo<input id="photoInput" type="file" accept="image/*"></label>
+      <label>Upload Signature (optional)<input id="signatureInput" type="file" accept="image/*"></label>
+    </div>
+    <div class="form-actions">
+      <button type="reset" class="btn btn-light">Clear Form</button>
+      <button type="button" id="printBtn" class="btn btn-primary">Print ID Card</button>
+    </div>
+  </form>
+  <p class="hint">Photo and signature are processed in your browser and are not uploaded.</p>
+</section>
+<section class="preview-panel">
+  <h2>Live Preview</h2>
+  <div class="cards">
+    <article class="id-card front-card">
+      <div class="card-top"><div class="logo">ID</div><div class="institution-name" id="previewInstitution">YOUR INSTITUTION</div></div>
+      <div class="front-content">
+        <div class="photo-frame"><img id="previewPhoto" alt="Profile photo" hidden><span id="photoPlaceholder">PHOTO</span></div>
+        <div class="person-details">
+          <h3 id="previewName">FULL NAME</h3>
+          <p class="role" id="previewCourse">Course / Designation</p>
+          <p><strong>ID:</strong> <span id="previewId">STU-0000</span></p>
+          <p><strong>Department:</strong> <span id="previewDepartment">Department</span></p>
+          <p><strong>Phone:</strong> <span id="previewPhone">Phone number</span></p>
+        </div>
+      </div>
+      <div class="card-footer">IDENTIFICATION CARD</div>
+    </article>
+    <article class="id-card back-card">
+      <div class="back-heading">INFORMATION</div>
+      <div class="back-details">
+        <p><strong>Date of Birth</strong><span id="previewDob">—</span></p>
+        <p><strong>Blood Group</strong><span id="previewBlood">—</span></p>
+        <p><strong>Email</strong><span id="previewEmail">—</span></p>
+        <p><strong>Address</strong><span id="previewAddress">—</span></p>
+        <p><strong>Valid Until</strong><span id="previewValid">—</span></p>
+      </div>
+      <div class="signature-area">
+        <div class="signature-box"><img id="previewSignature" alt="Signature" hidden><span id="signaturePlaceholder">Signature</span></div>
+        <small>Authorized Signature</small>
+      </div>
+      <div class="back-footer">If found, please return to the issuing institution.</div>
+    </article>
+  </div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
